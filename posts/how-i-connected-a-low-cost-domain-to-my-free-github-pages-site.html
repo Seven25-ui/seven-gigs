@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Connected a Low-Cost Domain to My Free GitHub Pages Site | Seven Gigs</title>
+  <meta name="description" content="A step-by-step guide to buying a domain, pointing it to GitHub Pages, and turning on HTTPS, based on how I set up my own site.">
+  <link rel="canonical" href="https://sevengigs.online/posts/how-i-connected-a-low-cost-domain-to-my-free-github-pages-site.html">
+  <meta property="og:site_name" content="Seven Gigs">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How I Connected a Low-Cost Domain to My Free GitHub Pages Site">
+  <meta property="og:description" content="A step-by-step guide to buying a domain, pointing it to GitHub Pages, and turning on HTTPS, based on how I set up my own site.">
+  <meta property="og:url" content="https://sevengigs.online/posts/how-i-connected-a-low-cost-domain-to-my-free-github-pages-site.html">
+  <meta property="og:image" content="https://sevengigs.online/og-image.png">
+  <meta property="article:published_time" content="2026-11-27T12:32:36.364Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How I Connected a Low-Cost Domain to My Free GitHub Pages Site","description":"A step-by-step guide to buying a domain, pointing it to GitHub Pages, and turning on HTTPS, based on how I set up my own site.","datePublished":"2026-11-27T12:32:36.364Z","dateModified":"2026-11-27T12:32:36.364Z","image":"https://sevengigs.online/og-image.png","mainEntityOfPage":"https://sevengigs.online/posts/how-i-connected-a-low-cost-domain-to-my-free-github-pages-site.html","author":{"@type":"Person","name":"Gene"},"publisher":{"@type":"Organization","name":"Seven Gigs"}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="../index.html"><img class="logo-mark" src="../logo-mark.svg" alt="" width="36" height="36"><span>Seven <b>Gigs</b></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      <nav aria-label="Main" id="mainNav">
+        <a href="../index.html">Home</a>
+        <a href="../store.html">Store</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap post">
+    <a class="back" href="../index.html">&larr; Back to all posts</a><br>
+    <span class="tag">Tutorials</span>
+    <h1>How I Connected a Low-Cost Domain to My Free GitHub Pages Site</h1>
+    <div class="meta">Nov 27, 2026 &middot; 1 min read</div>
+    <article class="body"><p>GitHub Pages gives you a free website, but the address looks like yourname.github.io. A custom domain looks more professional and is easier to remember. This is how I connected my own domain, sevengigs.online, to my GitHub Pages site.</p><p>1. Buy the domain</p><p>I bought my domain from Hostinger. The first year cost me about 59 pesos during a promo. Prices change, so check the renewal price before you pay, and decide if you want auto-renewal on or off.</p><p>2. Add DNS records in Hostinger</p><p>In the domain&#39;s DNS settings, I added four A records pointing to GitHub Pages and one CNAME record for www pointing to my GitHub Pages address (yourname.github.io). Always copy the current IP addresses from GitHub&#39;s official documentation, because they can change.</p><p>3. Add a CNAME file to your repository</p><p>In the root of your repo, create a file named CNAME with only your domain inside, for example: yourdomain.com</p><p>4. Set the custom domain in GitHub</p><p>Open your repository, go to Settings, then Pages, and type your domain in the custom domain box.</p><p>5. Wait, then enable HTTPS</p><p>DNS changes can take from a few minutes to several hours. When GitHub finishes checking, turn on &quot;Enforce HTTPS.&quot;</p><p>6. Test it</p><p>Open your domain on your phone and computer, and try the www version too.</p><p>Common mistakes</p><p>- Typing the domain wrongly in the CNAME file<br>- Forgetting the www record<br>- Leaving old DNS records that point somewhere else<br>- Not waiting long enough for DNS to update</p><p>Do you need paid hosting?</p><p>Not for a simple site. A static site on GitHub Pages is free, and you only pay for the domain. Paid hosting makes sense if you need WordPress, a database, or PHP. Choose what fits your project, not the biggest plan.</p></article>
+    <div class="share">
+      <strong>Share this post</strong>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-i-connected-a-low-cost-domain-to-my-free-github-pages-site.html" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-i-connected-a-low-cost-domain-to-my-free-github-pages-site.html&amp;text=How%20I%20Connected%20a%20Low-Cost%20Domain%20to%20My%20Free%20GitHub%20Pages%20Site" target="_blank" rel="noopener">X</a>
+      <a href="https://t.me/share/url?url=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-i-connected-a-low-cost-domain-to-my-free-github-pages-site.html&amp;text=How%20I%20Connected%20a%20Low-Cost%20Domain%20to%20My%20Free%20GitHub%20Pages%20Site" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://wa.me/?text=How%20I%20Connected%20a%20Low-Cost%20Domain%20to%20My%20Free%20GitHub%20Pages%20Site%20https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-i-connected-a-low-cost-domain-to-my-free-github-pages-site.html" target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" id="copyLink">Copy link</button>
+    </div>
+    <section class="related"><h2>Keep reading</h2>
+      <a class="rel" href="how-to-write-a-readme-that-makes-your-github-project-look-professional.html">
+        <span class="tag">Tutorials</span>
+        <span>How to Write a README That Makes Your GitHub Project Look Professional</span>
+      </a>
+      <a class="rel" href="gitignore-for-beginners-keep-secret-files-out-of-github-powershell-guide.html">
+        <span class="tag">Tutorials</span>
+        <span>.gitignore for Beginners: Keep Secret Files Out of GitHub (PowerShell Guide)</span>
+      </a>
+      <a class="rel" href="how-to-test-a-webhook-from-powershell-without-installing-anything.html">
+        <span class="tag">Tutorials</span>
+        <span>How to Test a Webhook From PowerShell Without Installing Anything</span>
+      </a></section>
+    <div id="continue"></div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="logo" href="../index.html"><img class="logo-mark" src="../logo-mark.svg" alt="" width="36" height="36"><span>Seven <b>Gigs</b></span></a>
+        <p>Tips, AI tools, and tutorials for freelancers.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../store.html">Store</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms &amp; Disclaimer</a>
+      </nav>
+    </div>
+    <div class="wrap copy">&copy; <span id="yr">2026</span> Seven Gigs. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    document.getElementById("copyLink").addEventListener("click", async function (e) {
+      var b = e.currentTarget;
+      try { await navigator.clipboard.writeText(location.href.split("#")[0]); b.textContent = "Copied!"; }
+      catch (err) { b.textContent = "Press Ctrl+C to copy the address bar"; }
+      setTimeout(function () { b.textContent = "Copy link"; }, 2000);
+    });
+  </script>
+  <script src="/analytics.js" defer></script>
+  <script src="/reading.js" defer></script>
+  <script src="../menu.js"></script>
+</body>
+</html>
