@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Receive Form Submissions in n8n With the Webhook Node | Seven Gigs</title>
+  <meta name="description" content="A webhook lets a form send data straight into your n8n workflow. Here is how to set one up, test it, and avoid the most common beginner mistake.">
+  <link rel="canonical" href="https://sevengigs.online/posts/how-to-receive-form-submissions-in-n8n-with-the-webhook-node.html">
+  <meta property="og:site_name" content="Seven Gigs">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Receive Form Submissions in n8n With the Webhook Node">
+  <meta property="og:description" content="A webhook lets a form send data straight into your n8n workflow. Here is how to set one up, test it, and avoid the most common beginner mistake.">
+  <meta property="og:url" content="https://sevengigs.online/posts/how-to-receive-form-submissions-in-n8n-with-the-webhook-node.html">
+  <meta property="og:image" content="https://sevengigs.online/og-image.png">
+  <meta property="article:published_time" content="2026-12-01T09:54:51.004Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Receive Form Submissions in n8n With the Webhook Node","description":"A webhook lets a form send data straight into your n8n workflow. Here is how to set one up, test it, and avoid the most common beginner mistake.","datePublished":"2026-12-01T09:54:51.004Z","dateModified":"2026-12-01T09:54:51.004Z","image":"https://sevengigs.online/og-image.png","mainEntityOfPage":"https://sevengigs.online/posts/how-to-receive-form-submissions-in-n8n-with-the-webhook-node.html","author":{"@type":"Person","name":"Gene"},"publisher":{"@type":"Organization","name":"Seven Gigs"}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="../index.html"><img class="logo-mark" src="../logo-mark.svg" alt="" width="36" height="36"><span>Seven <b>Gigs</b></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      <nav aria-label="Main" id="mainNav">
+        <a href="../index.html">Home</a>
+        <a href="../store.html">Store</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap post">
+    <a class="back" href="../index.html">&larr; Back to all posts</a><br>
+    <span class="tag">Automation</span>
+    <h1>How to Receive Form Submissions in n8n With the Webhook Node</h1>
+    <div class="meta">Dec 1, 2026 &middot; 2 min read</div>
+    <article class="body"><p>A webhook is a web address that waits for data. When a form, website, or app sends information to that address, your n8n workflow starts running. This is a great way to receive contact form submissions, lead details, or order data and then do something with them, like sending a Telegram message or saving a row in a database.</p><p>1. Add the Webhook node</p><p>Create a new workflow and add a Webhook node as the trigger. Set the HTTP method to POST, because forms usually send data this way. Choose a simple path name, such as contact-form.</p><p>2. Understand the two URLs</p><p>The Webhook node shows two addresses: a test URL and a production URL. The test URL only works while you are listening for a test event in the editor. The production URL only works when the workflow is saved and active. Many beginners paste the test URL into their website and then wonder why it stops working. Use the test URL while building, and switch to the production URL when you are done.</p><p>3. Send a test request</p><p>Click the option to listen for a test event, then send a test submission from your form. You can also send a simple test request with a tool you already use. If it works, you will see the data appear in the node. Look at the fields, such as name and email, and check that the names match what you expect.</p><p>4. Use the data in the next node</p><p>Connect another node, for example Telegram or a spreadsheet, and use the incoming fields in your message. n8n lets you pick fields from the Webhook node, so you do not need to type them by hand.</p><p>5. Decide what to send back</p><p>The Webhook node can respond right away or wait until the workflow finishes. For simple forms, responding right away is fine. This way the visitor does not wait while your workflow runs.</p><p>6. Activate the workflow</p><p>When everything works, save the workflow and switch it to active. Update your form to use the production URL and run one more real test.</p><p>7. Keep it safe</p><p>Anyone who knows your webhook address can send data to it. Do not share it publicly if you do not need to, and avoid putting private information in the path. If your workflow handles important data, look into the authentication options in the Webhook node settings.</p><p>Final thoughts</p><p>Once you understand test versus production URLs, webhooks become one of the easiest and most useful tools in n8n. Start with a simple form to Telegram alert, then build from there.</p></article>
+    <div class="share">
+      <strong>Share this post</strong>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-receive-form-submissions-in-n8n-with-the-webhook-node.html" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-receive-form-submissions-in-n8n-with-the-webhook-node.html&amp;text=How%20to%20Receive%20Form%20Submissions%20in%20n8n%20With%20the%20Webhook%20Node" target="_blank" rel="noopener">X</a>
+      <a href="https://t.me/share/url?url=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-receive-form-submissions-in-n8n-with-the-webhook-node.html&amp;text=How%20to%20Receive%20Form%20Submissions%20in%20n8n%20With%20the%20Webhook%20Node" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://wa.me/?text=How%20to%20Receive%20Form%20Submissions%20in%20n8n%20With%20the%20Webhook%20Node%20https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-receive-form-submissions-in-n8n-with-the-webhook-node.html" target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" id="copyLink">Copy link</button>
+    </div>
+    <section class="related"><h2>Keep reading</h2>
+      <a class="rel" href="how-to-test-an-n8n-workflow-safely-before-you-hand-it-to-a-client.html">
+        <span class="tag">Automation</span>
+        <span>How to Test an n8n Workflow Safely Before You Hand It to a Client</span>
+      </a>
+      <a class="rel" href="how-to-back-up-your-n8n-workflows-so-you-never-lose-your-work.html">
+        <span class="tag">Automation</span>
+        <span>How to Back Up Your n8n Workflows So You Never Lose Your Work</span>
+      </a>
+      <a class="rel" href="how-to-use-the-n8n-if-node-to-sort-leads-into-different-paths.html">
+        <span class="tag">Automation</span>
+        <span>How to Use the n8n If Node to Sort Leads Into Different Paths</span>
+      </a></section>
+    <div id="continue"></div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="logo" href="../index.html"><img class="logo-mark" src="../logo-mark.svg" alt="" width="36" height="36"><span>Seven <b>Gigs</b></span></a>
+        <p>Tips, AI tools, and tutorials for freelancers.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../store.html">Store</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms &amp; Disclaimer</a>
+      </nav>
+    </div>
+    <div class="wrap copy">&copy; <span id="yr">2026</span> Seven Gigs. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    document.getElementById("copyLink").addEventListener("click", async function (e) {
+      var b = e.currentTarget;
+      try { await navigator.clipboard.writeText(location.href.split("#")[0]); b.textContent = "Copied!"; }
+      catch (err) { b.textContent = "Press Ctrl+C to copy the address bar"; }
+      setTimeout(function () { b.textContent = "Copy link"; }, 2000);
+    });
+  </script>
+  <script src="/analytics.js" defer></script>
+  <script src="/reading.js" defer></script>
+  <script src="../menu.js"></script>
+</body>
+</html>
