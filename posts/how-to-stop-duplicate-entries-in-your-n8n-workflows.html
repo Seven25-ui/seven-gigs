@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Stop Duplicate Entries in Your n8n Workflows | Seven Gigs</title>
+  <meta name="description" content="Duplicate rows and repeated alerts make clients lose trust in an automation. Here are simple ways to prevent duplicates in n8n.">
+  <link rel="canonical" href="https://sevengigs.online/posts/how-to-stop-duplicate-entries-in-your-n8n-workflows.html">
+  <meta property="og:site_name" content="Seven Gigs">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Stop Duplicate Entries in Your n8n Workflows">
+  <meta property="og:description" content="Duplicate rows and repeated alerts make clients lose trust in an automation. Here are simple ways to prevent duplicates in n8n.">
+  <meta property="og:url" content="https://sevengigs.online/posts/how-to-stop-duplicate-entries-in-your-n8n-workflows.html">
+  <meta property="og:image" content="https://sevengigs.online/og-image.png">
+  <meta property="article:published_time" content="2026-12-03T11:36:24.576Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Stop Duplicate Entries in Your n8n Workflows","description":"Duplicate rows and repeated alerts make clients lose trust in an automation. Here are simple ways to prevent duplicates in n8n.","datePublished":"2026-12-03T11:36:24.576Z","dateModified":"2026-12-03T11:36:24.576Z","image":"https://sevengigs.online/og-image.png","mainEntityOfPage":"https://sevengigs.online/posts/how-to-stop-duplicate-entries-in-your-n8n-workflows.html","author":{"@type":"Person","name":"Gene"},"publisher":{"@type":"Organization","name":"Seven Gigs"}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="../index.html"><img class="logo-mark" src="../logo-mark.svg" alt="" width="36" height="36"><span>Seven <b>Gigs</b></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      <nav aria-label="Main" id="mainNav">
+        <a href="../index.html">Home</a>
+        <a href="../store.html">Store</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap post">
+    <a class="back" href="../index.html">&larr; Back to all posts</a><br>
+    <span class="tag">Automation</span>
+    <h1>How to Stop Duplicate Entries in Your n8n Workflows</h1>
+    <div class="meta">Dec 3, 2026 &middot; 4 min read</div>
+    <article class="body"><p>You build an n8n workflow that saves new leads into a database. It works on your first test. A few days later, the client asks why the same person appears three times and why they got the same notification again and again. Duplicates are one of the most common problems in automation, and they are easy to prevent once you know why they happen.</p><h2>Why duplicates happen</h2><p>1. A trigger that checks for new data every few minutes can read the same item more than once.<br>2. A form or webhook sender may retry when it does not get a quick answer, so your workflow runs twice for one submission.<br>3. A person may click a submit button two times.<br>4. You fix an error and re-run an old execution, which repeats work that already succeeded.<br>5. Two workflows write to the same place without knowing about each other.</p><p>Knowing the cause helps you choose the right fix.</p><h2>Fix 1: Give every item a unique key</h2><p>Decide what makes one record different from another. It might be an email address, an order number, or a message ID from the source app. This is your unique key. Without one, your workflow cannot tell a new item from an old one.</p><h2>Fix 2: Check before you insert</h2><p>Before the node that saves data, add a step that looks for the same key in your sheet or database. Then use an If node to choose a path: if the record already exists, stop or update it; if it does not exist, create it. This is the most visible way to prevent duplicates, and it is easy to explain to a client.</p><h2>Fix 3: Let the database say no</h2><p>A check inside the workflow can still fail when two runs happen at almost the same time. A stronger solution is to put the rule inside the database itself. If you use Postgres, such as in Supabase, you can add a unique constraint to the table:</p><p>alter table leads add constraint leads_email_unique unique (email);</p><p>Now the database refuses a second row with the same email. If you insert with this pattern, the duplicate is simply skipped instead of causing an error:</p><p>insert into leads (email, name) values (&#39;test@example.com&#39;, &#39;Test&#39;) on conflict (email) do nothing;</p><p>Test this on a practice table first, and make sure you really want email to be the unique key. Some people share one email, and some people use several.</p><h2>Fix 4: Mark items as processed</h2><p>If your workflow reads rows from a spreadsheet, add a column called &quot;processed&quot;. After the workflow handles a row, it writes &quot;yes&quot; in that column. At the start of every run, it only picks rows where the column is still empty. This also helps when you need to find out what has been done.</p><h2>Fix 5: Remember the last item you handled</h2><p>For some triggers, you can save the ID or time of the last item you processed, and ignore anything older next time. n8n also has features for removing duplicate items inside one run, and its available nodes can change between versions, so check the current documentation for the exact options.</p><h2>Fix 6: Make notifications safe to repeat</h2><p>Even with careful checks, a rare duplicate may slip through. For alerts and emails, add a record of what you already sent. If a customer already got the &quot;order received&quot; message for order 1042, the workflow skips it. This protects the client from looking careless.</p><h2>How to test for duplicates</h2><p>1. Send the same test submission twice and confirm only one record appears.<br>2. Run the workflow manually two times in a row.<br>3. Send two submissions at nearly the same moment.<br>4. Stop the workflow halfway, run it again, and check what happens.<br>5. Look at the execution history to confirm there are no unexpected repeated runs.</p><p>Real clients will test your system in ways you did not imagine, so it is better that you do it first.</p><h2>Tell the client what you did</h2><p>Duplicate protection is invisible when it works, so mention it in your handover notes: &quot;Each lead is identified by email. If the same email is submitted again, the workflow will not add a second row.&quot; A short sentence like this shows care and can be a reason a client chooses you over someone who ignored the problem.</p><h2>The bottom line</h2><p>Duplicates are not a sign that you are a bad builder. They are a normal part of automation. Choose a unique key, check before saving, let the database enforce the rule when possible, and test with repeated data. These small habits make your workflows far more reliable.</p></article>
+    <div class="share">
+      <strong>Share this post</strong>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-stop-duplicate-entries-in-your-n8n-workflows.html" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-stop-duplicate-entries-in-your-n8n-workflows.html&amp;text=How%20to%20Stop%20Duplicate%20Entries%20in%20Your%20n8n%20Workflows" target="_blank" rel="noopener">X</a>
+      <a href="https://t.me/share/url?url=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-stop-duplicate-entries-in-your-n8n-workflows.html&amp;text=How%20to%20Stop%20Duplicate%20Entries%20in%20Your%20n8n%20Workflows" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://wa.me/?text=How%20to%20Stop%20Duplicate%20Entries%20in%20Your%20n8n%20Workflows%20https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-stop-duplicate-entries-in-your-n8n-workflows.html" target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" id="copyLink">Copy link</button>
+    </div>
+    <section class="related"><h2>Keep reading</h2>
+      <a class="rel" href="how-to-receive-form-submissions-in-n8n-with-the-webhook-node.html">
+        <span class="tag">Automation</span>
+        <span>How to Receive Form Submissions in n8n With the Webhook Node</span>
+      </a>
+      <a class="rel" href="how-to-test-an-n8n-workflow-safely-before-you-hand-it-to-a-client.html">
+        <span class="tag">Automation</span>
+        <span>How to Test an n8n Workflow Safely Before You Hand It to a Client</span>
+      </a>
+      <a class="rel" href="how-to-back-up-your-n8n-workflows-so-you-never-lose-your-work.html">
+        <span class="tag">Automation</span>
+        <span>How to Back Up Your n8n Workflows So You Never Lose Your Work</span>
+      </a></section>
+    <div id="continue"></div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="logo" href="../index.html"><img class="logo-mark" src="../logo-mark.svg" alt="" width="36" height="36"><span>Seven <b>Gigs</b></span></a>
+        <p>Tips, AI tools, and tutorials for freelancers.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../store.html">Store</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms &amp; Disclaimer</a>
+      </nav>
+    </div>
+    <div class="wrap copy">&copy; <span id="yr">2026</span> Seven Gigs. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    document.getElementById("copyLink").addEventListener("click", async function (e) {
+      var b = e.currentTarget;
+      try { await navigator.clipboard.writeText(location.href.split("#")[0]); b.textContent = "Copied!"; }
+      catch (err) { b.textContent = "Press Ctrl+C to copy the address bar"; }
+      setTimeout(function () { b.textContent = "Copy link"; }, 2000);
+    });
+  </script>
+  <script src="/analytics.js" defer></script>
+  <script src="/reading.js" defer></script>
+  <script src="../menu.js"></script>
+</body>
+</html>

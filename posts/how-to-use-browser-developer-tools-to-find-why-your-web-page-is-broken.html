@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Use Browser Developer Tools to Find Why Your Web Page Is Broken | Seven Gigs</title>
+  <meta name="description" content="When a page looks wrong or a button does nothing, the answer is usually in your browser. Learn the three developer tool panels every beginner should know.">
+  <link rel="canonical" href="https://sevengigs.online/posts/how-to-use-browser-developer-tools-to-find-why-your-web-page-is-broken.html">
+  <meta property="og:site_name" content="Seven Gigs">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Use Browser Developer Tools to Find Why Your Web Page Is Broken">
+  <meta property="og:description" content="When a page looks wrong or a button does nothing, the answer is usually in your browser. Learn the three developer tool panels every beginner should know.">
+  <meta property="og:url" content="https://sevengigs.online/posts/how-to-use-browser-developer-tools-to-find-why-your-web-page-is-broken.html">
+  <meta property="og:image" content="https://sevengigs.online/og-image.png">
+  <meta property="article:published_time" content="2026-12-03T11:36:24.576Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Use Browser Developer Tools to Find Why Your Web Page Is Broken","description":"When a page looks wrong or a button does nothing, the answer is usually in your browser. Learn the three developer tool panels every beginner should know.","datePublished":"2026-12-03T11:36:24.576Z","dateModified":"2026-12-03T11:36:24.576Z","image":"https://sevengigs.online/og-image.png","mainEntityOfPage":"https://sevengigs.online/posts/how-to-use-browser-developer-tools-to-find-why-your-web-page-is-broken.html","author":{"@type":"Person","name":"Gene"},"publisher":{"@type":"Organization","name":"Seven Gigs"}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="../index.html"><img class="logo-mark" src="../logo-mark.svg" alt="" width="36" height="36"><span>Seven <b>Gigs</b></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      <nav aria-label="Main" id="mainNav">
+        <a href="../index.html">Home</a>
+        <a href="../store.html">Store</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap post">
+    <a class="back" href="../index.html">&larr; Back to all posts</a><br>
+    <span class="tag">Tutorials</span>
+    <h1>How to Use Browser Developer Tools to Find Why Your Web Page Is Broken</h1>
+    <div class="meta">Dec 3, 2026 &middot; 4 min read</div>
+    <article class="body"><p>Every beginner meets this moment: you upload your website, open it, and something is wrong. The image is missing, the button does nothing, or the page looks completely different from what you saw on your own computer. Instead of guessing, you can ask the browser what went wrong. Chrome, Edge, and Firefox all include developer tools that show errors and let you look inside any page. You do not need to install anything.</p><h2>How to open the tools</h2><p>On most browsers on Windows, press F12 or Ctrl+Shift+I. You can also right-click anywhere on the page and choose &quot;Inspect&quot;. A panel opens at the side or bottom of the window with several tabs. For a beginner, three tabs matter most: Console, Network, and Elements.</p><h2>Tab 1: Console, the place for errors</h2><p>The Console shows messages from your JavaScript code. Errors appear in red, usually with a file name and a line number. Click the file name and the tools take you to that line.</p><p>Here are some common errors and what they usually mean:</p><p>1. &quot;X is not defined&quot;: you use a variable or function that does not exist, or the script that defines it did not load yet. Check spelling and the order of your script tags.<br>2. &quot;Cannot read properties of null&quot;: your code looks for an element on the page, but it was not found. The element&#39;s id may be spelled differently, or your script runs before the page has finished loading.<br>3. &quot;Unexpected token&quot;: there is a typing mistake, such as a missing bracket, comma, or quote.<br>4. &quot;Failed to load resource: 404&quot;: the browser could not find a file you asked for. This leads us to the next tab.</p><p>Fix one error at a time, then refresh and look again. A single early error can cause many later ones.</p><h2>Tab 2: Network, to see what loaded</h2><p>The Network tab lists every file the page asks for: images, scripts, stylesheets, and data from APIs. Reload the page with this tab open. Each row has a status code.</p><p>1. 200 means the file loaded fine.<br>2. 404 means the file was not found. Check the path and the file name. On GitHub Pages, file names are case sensitive, so Logo.png and logo.png are different files. This is a very common problem for people who build on Windows, where the difference does not matter locally.<br>3. 401 or 403 usually means you are not allowed to access something, such as a missing API key or wrong permissions.<br>4. 500 and similar codes mean the server had a problem.</p><p>You can also see how long each file takes. If one huge image takes several seconds, that is why your page feels slow, and you can compress it. The Network tab is also useful when a page seems to hang, because you can see whether a request is waiting for a response that never comes.</p><h2>Tab 3: Elements, to see and test your HTML and CSS</h2><p>The Elements tab shows the page&#39;s structure. When you click an item in it, the page highlights that part, and the side panel shows the CSS rules applied to it. Rules that are crossed out were overridden by something else.</p><p>You can edit values live. Try changing a color, a font size, or a margin directly in the panel and watch the page react. These changes are temporary, so nothing breaks, and once you find the right value you copy it into your real file. This is a great way to experiment without saving anything.</p><h2>Test phone sizes</h2><p>Click the small device icon at the top of the tools to preview your page at phone sizes. Many visitors will see your site on a phone, so check that text is readable and buttons are easy to tap.</p><h2>Do a hard refresh</h2><p>Sometimes you fix a file but the browser keeps showing the old copy from its cache. Press Ctrl+Shift+R for a hard refresh. When you are not sure if your latest push reached the live site, this is the first thing to try. On GitHub Pages, it can also take a minute or two for new changes to appear.</p><h2>A simple debugging routine</h2><p>1. Open the page and press F12.<br>2. Look at the Console for red errors and fix the first one.<br>3. Open the Network tab, reload, and look for red or 404 rows.<br>4. Use Elements to check why something looks wrong.<br>5. Hard refresh and test again, including on a phone size.</p><h2>The bottom line</h2><p>Developer tools turn &quot;it does not work&quot; into a specific message you can search for and fix. Spend ten minutes opening them on any website, even ones you did not build, and click around. The more familiar you are with these three tabs, the faster you will solve problems, and the more professional you will look when a client asks you to fix their site.</p></article>
+    <div class="share">
+      <strong>Share this post</strong>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-use-browser-developer-tools-to-find-why-your-web-page-is-broken.html" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-use-browser-developer-tools-to-find-why-your-web-page-is-broken.html&amp;text=How%20to%20Use%20Browser%20Developer%20Tools%20to%20Find%20Why%20Your%20Web%20Page%20Is%20Broken" target="_blank" rel="noopener">X</a>
+      <a href="https://t.me/share/url?url=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-use-browser-developer-tools-to-find-why-your-web-page-is-broken.html&amp;text=How%20to%20Use%20Browser%20Developer%20Tools%20to%20Find%20Why%20Your%20Web%20Page%20Is%20Broken" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://wa.me/?text=How%20to%20Use%20Browser%20Developer%20Tools%20to%20Find%20Why%20Your%20Web%20Page%20Is%20Broken%20https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-use-browser-developer-tools-to-find-why-your-web-page-is-broken.html" target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" id="copyLink">Copy link</button>
+    </div>
+    <section class="related"><h2>Keep reading</h2>
+      <a class="rel" href="how-to-write-a-readme-that-makes-your-github-project-look-professional.html">
+        <span class="tag">Tutorials</span>
+        <span>How to Write a README That Makes Your GitHub Project Look Professional</span>
+      </a>
+      <a class="rel" href="how-i-connected-a-low-cost-domain-to-my-free-github-pages-site.html">
+        <span class="tag">Tutorials</span>
+        <span>How I Connected a Low-Cost Domain to My Free GitHub Pages Site</span>
+      </a>
+      <a class="rel" href="gitignore-for-beginners-keep-secret-files-out-of-github-powershell-guide.html">
+        <span class="tag">Tutorials</span>
+        <span>.gitignore for Beginners: Keep Secret Files Out of GitHub (PowerShell Guide)</span>
+      </a></section>
+    <div id="continue"></div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="logo" href="../index.html"><img class="logo-mark" src="../logo-mark.svg" alt="" width="36" height="36"><span>Seven <b>Gigs</b></span></a>
+        <p>Tips, AI tools, and tutorials for freelancers.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../store.html">Store</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms &amp; Disclaimer</a>
+      </nav>
+    </div>
+    <div class="wrap copy">&copy; <span id="yr">2026</span> Seven Gigs. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    document.getElementById("copyLink").addEventListener("click", async function (e) {
+      var b = e.currentTarget;
+      try { await navigator.clipboard.writeText(location.href.split("#")[0]); b.textContent = "Copied!"; }
+      catch (err) { b.textContent = "Press Ctrl+C to copy the address bar"; }
+      setTimeout(function () { b.textContent = "Copy link"; }, 2000);
+    });
+  </script>
+  <script src="/analytics.js" defer></script>
+  <script src="/reading.js" defer></script>
+  <script src="../menu.js"></script>
+</body>
+</html>
