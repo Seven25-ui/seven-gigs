@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Log New Leads in Google Sheets Automatically With n8n | Seven Gigs</title>
+  <meta name="description" content="Stop copying lead details by hand. This beginner guide shows how an n8n workflow can add every new form submission to a Google Sheet.">
+  <link rel="canonical" href="https://sevengigs.online/posts/how-to-log-new-leads-in-google-sheets-automatically-with-n8n.html">
+  <meta property="og:site_name" content="Seven Gigs">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Log New Leads in Google Sheets Automatically With n8n">
+  <meta property="og:description" content="Stop copying lead details by hand. This beginner guide shows how an n8n workflow can add every new form submission to a Google Sheet.">
+  <meta property="og:url" content="https://sevengigs.online/posts/how-to-log-new-leads-in-google-sheets-automatically-with-n8n.html">
+  <meta property="og:image" content="https://sevengigs.online/og-image.png">
+  <meta property="article:published_time" content="2026-12-07T13:48:40.090Z">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Log New Leads in Google Sheets Automatically With n8n","description":"Stop copying lead details by hand. This beginner guide shows how an n8n workflow can add every new form submission to a Google Sheet.","datePublished":"2026-12-07T13:48:40.090Z","dateModified":"2026-12-07T13:48:40.090Z","image":"https://sevengigs.online/og-image.png","mainEntityOfPage":"https://sevengigs.online/posts/how-to-log-new-leads-in-google-sheets-automatically-with-n8n.html","author":{"@type":"Person","name":"Gene"},"publisher":{"@type":"Organization","name":"Seven Gigs"}}</script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="../index.html"><img class="logo-mark" src="../logo-mark.svg" alt="" width="36" height="36"><span>Seven <b>Gigs</b></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      <nav aria-label="Main" id="mainNav">
+        <a href="../index.html">Home</a>
+        <a href="../store.html">Store</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap post">
+    <a class="back" href="../index.html">&larr; Back to all posts</a><br>
+    <span class="tag">Automation</span>
+    <h1>How to Log New Leads in Google Sheets Automatically With n8n</h1>
+    <div class="meta">Dec 7, 2026 &middot; 3 min read</div>
+    <article class="body"><p>When someone fills out a contact form, the details usually land in an email inbox. Then they get buried. A simple fix is to send every new lead into a Google Sheet automatically, so you have one clean list to check each day. I built this kind of workflow while learning n8n, and it is a good first project because it is small, useful, and easy to test. If you can do this, you can also offer it as a small paid service later.</p><p>n8n and Google change their screens from time to time, so button names may look a little different when you try this. The idea stays the same.</p><h2>What you need</h2><p>You need an n8n account or a self-hosted n8n, a Google account, and a form that can send data to a web address. Many free form tools support this, and you can also test with a simple request from your computer.</p><h2>Step 1: Prepare the sheet</h2><p>Create a new Google Sheet and name it something clear, like &quot;Leads&quot;. In the first row, type the column names: Date, Name, Email, Message, Status. Keep the names simple, with no special characters. These headers are how n8n will know where each piece of data belongs.</p><h2>Step 2: Add a Webhook node</h2><p>In a new n8n workflow, add a Webhook node as the trigger. Set the method to POST. n8n gives you a test URL. Copy it, because your form or your test request will send data there. Click the option to listen for a test event so the node is ready to receive.</p><h2>Step 3: Send a test lead</h2><p>Before connecting any real form, send a fake lead. From PowerShell on Windows you can do it without installing anything:</p><p>Invoke-RestMethod -Method Post -Uri &quot;YOUR_TEST_URL&quot; -ContentType &quot;application/json&quot; -Body &#39;&#39;{&quot;name&quot;:&quot;Test Person&quot;,&quot;email&quot;:&quot;test@example.com&quot;,&quot;message&quot;:&quot;Hello&quot;}&#39;&#39;</p><p>When it works, the Webhook node shows the data it received. Seeing the real fields on screen makes the next step much easier.</p><h2>Step 4: Add the Google Sheets node</h2><p>Add a Google Sheets node after the webhook. Connect your Google account when n8n asks, and allow access. Choose the operation that appends a row, then pick your spreadsheet and sheet from the list. Map each column to a field from the webhook. For example, Name gets the name from the incoming data, and Date can use n8n&#39;&#39;s current date value. Set Status to a fixed word like &quot;New&quot;.</p><h2>Step 5: Test, then switch to production</h2><p>Run the workflow with your fake lead and check the sheet. A new row should appear. If it does not, the most common causes are a column name that does not match, or Google access that was not granted. Fix it, test again, then activate the workflow and switch your form to the production URL, not the test one. This last step trips up many beginners: the test URL stops working after you activate.</p><h2>Optional improvements</h2><p>Once the basics work, you can add a Telegram or email notification so you hear about a new lead right away. You can also add an If node to separate serious leads from spam. Build these one at a time and test after each change.</p><h2>The bottom line</h2><p>A webhook, a Google Sheets node, and a clean header row are all you need for a working lead tracker. Test with fake data first, use the production URL when you go live, and add extras slowly. It is a small automation, but it solves a real problem for small businesses.</p></article>
+    <div class="share">
+      <strong>Share this post</strong>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-log-new-leads-in-google-sheets-automatically-with-n8n.html" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-log-new-leads-in-google-sheets-automatically-with-n8n.html&amp;text=How%20to%20Log%20New%20Leads%20in%20Google%20Sheets%20Automatically%20With%20n8n" target="_blank" rel="noopener">X</a>
+      <a href="https://t.me/share/url?url=https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-log-new-leads-in-google-sheets-automatically-with-n8n.html&amp;text=How%20to%20Log%20New%20Leads%20in%20Google%20Sheets%20Automatically%20With%20n8n" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://wa.me/?text=How%20to%20Log%20New%20Leads%20in%20Google%20Sheets%20Automatically%20With%20n8n%20https%3A%2F%2Fsevengigs.online%2Fposts%2Fhow-to-log-new-leads-in-google-sheets-automatically-with-n8n.html" target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" id="copyLink">Copy link</button>
+    </div>
+    <section class="related"><h2>Keep reading</h2>
+      <a class="rel" href="how-to-stop-duplicate-entries-in-your-n8n-workflows.html">
+        <span class="tag">Automation</span>
+        <span>How to Stop Duplicate Entries in Your n8n Workflows</span>
+      </a>
+      <a class="rel" href="how-to-receive-form-submissions-in-n8n-with-the-webhook-node.html">
+        <span class="tag">Automation</span>
+        <span>How to Receive Form Submissions in n8n With the Webhook Node</span>
+      </a>
+      <a class="rel" href="how-to-test-an-n8n-workflow-safely-before-you-hand-it-to-a-client.html">
+        <span class="tag">Automation</span>
+        <span>How to Test an n8n Workflow Safely Before You Hand It to a Client</span>
+      </a></section>
+    <div id="continue"></div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="logo" href="../index.html"><img class="logo-mark" src="../logo-mark.svg" alt="" width="36" height="36"><span>Seven <b>Gigs</b></span></a>
+        <p>Tips, AI tools, and tutorials for freelancers.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../store.html">Store</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms &amp; Disclaimer</a>
+      </nav>
+    </div>
+    <div class="wrap copy">&copy; <span id="yr">2026</span> Seven Gigs. All rights reserved.</div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    document.getElementById("copyLink").addEventListener("click", async function (e) {
+      var b = e.currentTarget;
+      try { await navigator.clipboard.writeText(location.href.split("#")[0]); b.textContent = "Copied!"; }
+      catch (err) { b.textContent = "Press Ctrl+C to copy the address bar"; }
+      setTimeout(function () { b.textContent = "Copy link"; }, 2000);
+    });
+  </script>
+  <script src="/analytics.js" defer></script>
+  <script src="/reading.js" defer></script>
+  <script src="../menu.js"></script>
+</body>
+</html>
